@@ -1,0 +1,55 @@
+{
+  "_comment": "Intranet is allowed. Only public-internet targets are remediation candidates. Add internal hostnames here rather than weakening the scanner.",
+  "allowed_hosts": [],
+  "_allowed_hosts_examples": ["verdaccio", "verdaccio.local", "dagu.internal", "mcp", "nexus.corp"],
+  "allowed_cidrs": [
+    "127.0.0.0/8",
+    "::1/128",
+    "10.0.0.0/8",
+    "172.16.0.0/12",
+    "192.168.0.0/16",
+    "169.254.0.0/16",
+    "fc00::/7",
+    "fe80::/10"
+  ],
+  "allowed_suffixes": [
+    ".localhost",
+    ".local",
+    ".internal",
+    ".intranet",
+    ".lan",
+    ".corp",
+    ".localdomain",
+    ".home.arpa"
+  ],
+  "allowed_single_label": true,
+  "doc_only_hosts": [
+    "example.com",
+    "example.org",
+    "example.net"
+  ],
+  "always_external_hosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "registry.npmjs.org",
+    "npmjs.com",
+    "pypi.org",
+    "github.com",
+    "gitlab.com",
+    "bitbucket.org",
+    "api.github.com",
+    "raw.githubusercontent.com",
+    "hooks.slack.com",
+    "slack.com",
+    "googleapis.com",
+    "cdn.jsdelivr.net",
+    "unpkg.com",
+    "cdnjs.cloudflare.com"
+  ],
+  "always_external_signals": [
+    "Google Fonts stylesheet link",
+    "Google Fonts CSS @import",
+    "remote font host",
+    "webhook target"
+  ]
+}

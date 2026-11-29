@@ -1,12 +1,12 @@
 ---
 name: external-internet-skill-audit
-description: '익스터널 인터넷을 사용하는 스킬 조사 및 조치. Audits installed OpenCode skills for external-internet requests and removes only those calls. Intranet requests are left intact: loopback, private IPs, internal hostnames, internal MCP/REST servers, and private registries such as Verdaccio. Use when an internal network is available but public internet is not, or when reviewing skills for public-internet dependencies (public CDNs, fonts, webhooks, git/package/container downloads).'
+description: 'Audits installed OpenCode skills for external-internet requests and removes only those calls. Intranet requests are left intact: loopback, private IPs, internal hostnames, internal MCP/REST servers, and private registries such as Verdaccio. Use when an internal network is available but public internet is not, or when reviewing skills for public-internet dependencies (public CDNs, fonts, webhooks, git/package/container downloads).'
 license: MIT
 metadata:
   version: "1.3"
 ---
 
-# 익스터널 인터넷 사용 스킬 조사 및 조치 (External-Internet Skill Audit)
+# External-Internet Skill Audit and Remediation
 
 Review the **currently installed skills** for behavior that would reach the
 **public internet**. Intranet traffic is fine — you run servers and connect to
@@ -43,7 +43,7 @@ neutralized.
    findings; touch anything outside the target skill directories; or make
    network calls. **Pause and ask** when an edit would remove legitimate
    intranet or local behavior, when a finding cannot be fixed by a line-level
-   edit, or when the user asked for "plan only" / "조사만" / a dry run — in that
+   edit, or when the user asked for "plan only" / "audit only" / a dry run — in that
    case stop after the report table and do not edit anything.
 8. **Use the allowlist.** Hosts and CDNs are classified by
    [`config/policy.json`](config/policy.json). Add intranet hosts there (or via

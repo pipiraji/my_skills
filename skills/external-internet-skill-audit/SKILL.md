@@ -18,7 +18,12 @@ neutralized.
 1. **Only external internet is forbidden.** Loopback, private IP ranges,
    internal hostnames, user-named servers/contexts, and configured private
    registries (for example Verdaccio) are allowed. Do not strip MCP/REST/server
-   instructions merely because they use HTTP.
+   instructions merely because they use HTTP. Configured intranet/private
+   package registries and artifact repositories are allowed for any package
+   manager or ecosystem, including npm, Python, Cargo, Maven, NuGet, RubyGems,
+   Go, and container registries. Use the relevant local configuration or
+   allowlist to identify the internal destination; remove only public-source
+   downloads.
 2. **This skill is separate.** Do not paste a policy section into every skill.
    Edit a target only when this audit finds a real public-internet request.
 3. **The audit itself makes no network calls.** Use local files, local scripts,
@@ -61,6 +66,7 @@ neutralized.
 | `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, link-local, IPv6 ULA | Intranet — allowed |
 | Single-label hosts (`dagu`, `verdaccio`, `mcp`) and `.local` / `.internal` / `.intranet` / `.lan` / `.corp` / `.home.arpa` | Intranet — allowed |
 | Any host in `allowed_hosts`, any domain in `allowed_domains` (and its subdomains), any CIDR in `allowed_cidrs`, or a user-named server/context | Intranet — allowed |
+| Any intranet/private package registry or artifact repository explicitly configured for a package manager or ecosystem | Intranet — allowed |
 | `fonts.googleapis.com`, `fonts.gstatic.com`, public registries, public CDNs, Slack/webhook services, public APIs, public IPs (including integer/hex forms such as `http://134744072/` and public IPv6), other public DNS names | **External internet — remove** |
 | Request context that loads a public resource: `<script src>`, `<img src>`, `<link href>`, CSS `url()` / `@import`, SVG `href`, protocol-relative `//cdn...`, `git clone`, `docker pull`, `pip/npm/cargo install` from a public registry | **External internet — remove** |
 | MCP / REST / `curl` / package install with no resolvable host | `review` — inspect context, do not auto-remove |

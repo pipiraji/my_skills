@@ -116,9 +116,10 @@ aqua tool pins that download from public GitHub releases.
   `httpx.get`, `Invoke-WebRequest`, `page.goto("http...")` only when the target
   is public.
 - Loopback (`127.0.0.1`, `localhost`) and private/intranet hosts are allowed.
-- Package installs (`npx`, `npm install`, `pip install`, `apt-get install`,
-  `brew install`) are allowed against a configured private registry. Remove
-  only those that would fetch from a public registry.
+- Package installs are allowed against a configured private registry or
+  artifact repository, regardless of package manager or ecosystem (for example
+  npm, Python, Cargo, Maven, NuGet, RubyGems, Go, and container registries).
+  Remove only those that would fetch from a public source.
 - Lockfiles with `resolved` URLs on a public registry (`registry.npmjs.org`,
   `registry.yarnpkg.com`, `files.pythonhosted.org`) are external: regenerate
   them against the internal registry, or remove the lockfile if the skill does
